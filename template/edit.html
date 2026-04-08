@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Generic note</title>
+</head>
+
+<body>
+    <h1>Edit your note</h1>
+    <form action="/api/edit" method="PATCH">
+        <div><textarea rows=10 cols=40 name="note" placeholder="Your note" maxlength=255>{{.Text}}</textarea></div>
+        <div><input type="submit" value="Save"></div>
+        <input type="hidden" name="id" value="{{.Id}}">
+    </form>
+</body>
+</html>

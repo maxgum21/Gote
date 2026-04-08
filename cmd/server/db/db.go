@@ -62,7 +62,7 @@ func (pg *Postgres) GetAllNotes(cont context.Context) ([]Note, error) {
 	var notes []Note;
 	for rows.Next() {
 		var n Note;
-		var upd pgtype.Timestamp;
+		var upd pgtype.Timestamptz;
 		if err := rows.Scan(&n.ID, &n.Text, &n.Posted_at, &upd); err != nil {
 			return notes, err;
 		}
@@ -71,4 +71,26 @@ func (pg *Postgres) GetAllNotes(cont context.Context) ([]Note, error) {
 	}
 
 	return notes, nil;
+}
+
+func (pg *Postgres) GetNoteByID(cont context.Context, id int) (Note, error, bool) {
+	row := pg.db.QueryRow(cont, "select * from notes where id=$1", id);
+
+	var n Note;
+	var upd pgtype.Timestamptz;
+	if err := row.Scan(&n.ID, &n.Text, &n.Posted_at, &upd); err != nil {
+		return n, err, false; 
+	}
+
+	return n, nil, true;
+}
+
+func (pg *Postgres) UpdateNoteByID(cont context.Context, id int, text string) error {
+	_, err := pg.db.Exec(cont, "update notes set note=($2), updated_at=now() where id=($1)", id, text);
+	return err;
+}
+
+func (pg *Postgres) DeleteNoteByID(cont context.Context, id int) error {
+	_, err := pg.db.Exec(cont, "delete from notes where id=$1", id);
+	return err;
 }
