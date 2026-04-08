@@ -4,17 +4,13 @@ import (
 	"context"
 	"fmt"
 	"log"
-
-	//"net"
-	//"database/sql"
 	"os"
 
-	"github.com/jackc/pgx/v5"
-	// WARNING: not concurently safe
-	// TODO: Use package github.com/jackc/pgx/v5/pgxpool 
+	"github.com/maxgum21/gote/cmd/server/api"
+	"github.com/maxgum21/gote/cmd/server/db"
 )
 
-func main() {
+func getUrlFromEnv() string {
 	var user, passwd, port, dbname string;
 	var exists bool;
 
@@ -34,25 +30,24 @@ func main() {
 	}
 
 	if dbname, exists = os.LookupEnv("POSTGRES_DB"); !exists {
-		fmt.Println("[?] POSTGRES_DB not found in ENV. Please enter database: ",);
+		fmt.Println("[?] POSTGRES_DB not found in ENV. Please enter DATABASE: ",);
 		fmt.Scanf("%s", &dbname);
 	}
 
-	dbURL := fmt.Sprintf("postgres://%s:%s@localhost:%s/%s", user, passwd, port, dbname);
+	return fmt.Sprintf("postgres://%s:%s@localhost:%s/%s", user, passwd, port, dbname);
+}
 
-	conn, err := pgx.Connect(context.Background(), dbURL);
-
-	if err != nil {
-		log.Fatal("Failed to connect to DB: ", err);
-	}
-
-	rows, err := conn.Query(context.Background(), "select * from notes");
+func main() {
+	url := getUrlFromEnv();
 	
+	pg, err := db.ConnectDB(context.Background(), url);
+
 	if err != nil {
 		log.Fatal(err);
-		return
 	}
 
-	notes, _ := pgx.CollectRows(rows, pgx.RowTo[string]);
-	fmt.Println(notes);
+	defer pg.Close();
+
+	api.Init(pg);
+	api.Run(":8080");
 }

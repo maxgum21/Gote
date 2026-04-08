@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Generic note</title>
+</head>
+
+<body>
+    <h1>This is a note poster</h1>
+    <form action="/save" method="post">
+        <div><textarea rows=10 cols=40 name="note" placeholder="Your note" maxlength=255></textarea></div>
+        <div><input type="submit" value="Save"></div>
+    </form>
+</body>
+</html>

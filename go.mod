@@ -1,4 +1,4 @@
-module gote
+module github.com/maxgum21/gote
 
 go 1.25.4
 
