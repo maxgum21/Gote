@@ -43,10 +43,10 @@
     </div>
 
     <script type="text/javascript">
-        function deleteNote(id) {
+        async function deleteNote(id) {
             console.log("deleting note with id = " + id);
-            fetch('/api/delete/' + id, {method: 'DELETE'});
-            //window.location.href='/view'
+            await fetch('/api/delete/' + id, {method: 'DELETE'});
+            window.location.href='/view'
         }
     </script>
 </body>
