@@ -1,0 +1,26 @@
+{{ template "header.html" . }}
+<body>
+    <form id="password-form" action="/signup" method="POST">
+        <a id="error-msg"></a>
+        <input type="text" placeholder="Username" id="username" name="username" required maxlength=32>
+        <input type="text" placeholder="Password" id="password" name="password" required>
+        <input type="text" placeholder="Password again" id="password-again" required>
+        <input type="submit" value="Submit">
+    </form>
+</body>
+<script>
+    /*
+    const form = document.getElementById("password-form");
+
+    form.addEventListener("submit", (event) => {
+        const pwd1 = document.getElementById("password");
+        const pwd2 = document.getElementById("password-again");
+
+        if (pwd1.textContent != pwd2.textContent) {
+            //event.preventDefault();
+            console.log("pizdec");
+        }
+    })
+    */
+</script>
+</html>

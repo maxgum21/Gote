@@ -1,10 +1,4 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <link rel="stylesheet" href="/static/style.css">
-    <title>Generic note</title>
-</head>
-
+{{ template "header.html" . }}
 <body>
     <h1>Edit your note</h1>
     <form action="/api/edit" method="PATCH">
